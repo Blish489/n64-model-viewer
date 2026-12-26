@@ -29,7 +29,7 @@ The converter preserves OBJ geometry and face indices. It does not invent or sim
 
 The repository is being prepared for a libdragon **preview** build because the preview branch provides 3D options (OpenGL 1.1 and Tiny3D). Preview APIs can change, so the build configuration and renderer still need to be pinned and tested together. No ROM is claimed to exist until a successful build artifact is produced.
 
-The current GitHub Actions workflow checks and normalizes the model files once they are added. It is not yet a ROM build workflow.
+The two source OBJ files have now been added under `incoming/`, and normalized copies are committed under `models/`. The conversion preserved the geometry counts (model 1: 372 vertices / 124 faces; model 2: 954 vertices / 318 faces), converted decimal commas to decimal points, and removed material-library directives. The validation workflow is configured to run on model changes and upload normalized OBJ files as an artifact. It is not yet a ROM build workflow.
 
 ## Emulator note
 
