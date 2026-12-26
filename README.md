@@ -1,2 +1,36 @@
-# n64-model-viewer
-3d model viewer
+# N64 Model Viewer
+
+A small Nintendo 64 homebrew model viewer. The target controls and scene are:
+
+- Black background.
+- Flat, untextured gray models with simple directional lighting.
+- Flat fake-shadow patches (not real-time shadow mapping).
+- Models rotate continuously.
+- **START/SELECT cycle:** model 1 → model 2 → both → model 1.
+- An in-game FPS counter.
+
+## Models
+
+Put the two Prisma3D OBJ exports in the repository as:
+
+- `incoming/model1.obj` — first model (expected: 372 vertices, 124 faces).
+- `incoming/model2.obj` — second model (expected: 954 vertices, 318 faces).
+
+Then normalize them (decimal commas in the exports are converted to decimal points; material-library references are removed because the scene uses one flat gray material):
+
+```sh
+python3 tools/prepare_obj.py incoming/model1.obj models/model1.obj
+python3 tools/prepare_obj.py incoming/model2.obj models/model2.obj
+```
+
+The converter preserves OBJ geometry and face indices. It does not invent or simplify geometry.
+
+## Build status
+
+The repository is being prepared for a libdragon **preview** build because the preview branch provides 3D options (OpenGL 1.1 and Tiny3D). Preview APIs can change, so the build configuration and renderer still need to be pinned and tested together. No ROM is claimed to exist until a successful build artifact is produced.
+
+The current GitHub Actions workflow checks and normalizes the model files once they are added. It is not yet a ROM build workflow.
+
+## Emulator note
+
+The FPS counter in the program will measure the application's own frame loop. M64Plus FZ may also show a separate emulator performance/FPS overlay; those are different measurements.
