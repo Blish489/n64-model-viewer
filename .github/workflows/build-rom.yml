@@ -11,28 +11,30 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    container:
-      # The published image currently exposes the "latest" tag; install the
-      # preview library source explicitly below.
-      image: ghcr.io/dragonminded/libdragon:latest
     steps:
-      - name: Install preview libdragon
-        run: |
-          set -eux
-          apt-get update
-          apt-get install -y git
-          git clone --depth=1 --branch preview https://github.com/DragonMinded/libdragon.git /tmp/libdragon
-          cd /tmp/libdragon
-          make install
-          make tools-install
       - name: Check out source
         uses: actions/checkout@v4
-      - name: Build .z64 ROM
+
+      - name: Get libdragon preview SDK source
         run: |
           set -eux
-          make clean
-          make
-          test -s n64-model-viewer.z64
+          git clone --depth=1 --branch preview https://github.com/DragonMinded/libdragon.git "$RUNNER_TEMP/libdragon"
+
+      - name: Build libdragon toolchain container
+        run: |
+          set -eux
+          docker build -t n64-libdragon-sdk "$RUNNER_TEMP/libdragon"
+
+      - name: Build preview SDK and ROM
+        run: |
+          set -eux
+          docker run --rm \
+            -v "$RUNNER_TEMP/libdragon:/libdragon" \
+            -v "$GITHUB_WORKSPACE:/workspace" \
+            -w /libdragon \
+            n64-libdragon-sdk \
+            bash -lc './build.sh --no-examples && cd /workspace && make clean && make && test -s n64-model-viewer.z64'
+
       - name: Upload ROM
         uses: actions/upload-artifact@v4
         with:
