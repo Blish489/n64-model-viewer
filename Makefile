@@ -1,10 +1,13 @@
 ROM_NAME = n64-model-viewer
 BUILD_DIR = build
+SOURCE_DIR = src
 
 all: $(ROM_NAME).z64
 .PHONY: all
 
 include $(N64_INST)/include/n64.mk
+
+CFLAGS += -I$(BUILD_DIR)
 
 OBJS = $(BUILD_DIR)/main.o
 
