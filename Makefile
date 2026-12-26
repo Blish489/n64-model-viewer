@@ -9,7 +9,7 @@ include $(N64_INST)/include/n64.mk
 
 CFLAGS += -I$(BUILD_DIR)
 
-OBJS = $(BUILD_DIR)/main.o
+OBJS = $(BUILD_DIR)/src/main.o
 
 $(BUILD_DIR)/models.h: models/model1.obj models/model2.obj tools/obj_to_header.py
 	@mkdir -p $(BUILD_DIR)
