@@ -1,5 +1,8 @@
-BUILD_DIR = build
 ROM_NAME = n64-model-viewer
+BUILD_DIR = build
+
+all: $(ROM_NAME).z64
+.PHONY: all
 
 include $(N64_INST)/include/n64.mk
 
