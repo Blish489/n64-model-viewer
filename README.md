@@ -1,36 +1,36 @@
 # N64 Model Viewer
 
-A small Nintendo 64 homebrew model viewer. The target controls and scene are:
+A small Nintendo 64 homebrew model viewer built with libdragon Preview's OpenGL 1.1 implementation.
+
+## Implemented scene and controls
 
 - Black background.
-- Flat, untextured gray models with simple directional lighting.
-- Flat fake-shadow patches (not real-time shadow mapping).
-- Models rotate continuously.
-- **START/SELECT cycle:** model 1 → model 2 → both → model 1.
-- An in-game FPS counter.
+- Two imported Prisma3D models, flat gray and untextured.
+- Directional lighting with ambient fill.
+- Simple flat oval shadow patches (not dynamic shadow mapping).
+- Continuous rotation around the vertical Y axis.
+- Three display modes in order: model 1 → model 2 → both → model 1.
+- An in-game FPS counter measured from the application's own frame loop.
 
-## Models
+**Controls:** press **START** or **L** to cycle modes. The original N64 controller has no dedicated SELECT button, so these are the available in-game cycle inputs. If using a virtual controller, map one of its buttons to L or Start.
 
-Put the two Prisma3D OBJ exports in the repository as:
+## Model assets
 
-- `incoming/model1.obj` — first model (expected: 372 vertices, 124 faces).
-- `incoming/model2.obj` — second model (expected: 954 vertices, 318 faces).
+Source OBJ files are in `incoming/`; normalized copies are in `models/`.
 
-Then normalize them (decimal commas in the exports are converted to decimal points; material-library references are removed because the scene uses one flat gray material):
+| Model | Vertices | Triangles |
+|---|---:|---:|
+| Model 1 | 372 | 124 |
+| Model 2 | 954 | 318 |
 
-```sh
-python3 tools/prepare_obj.py incoming/model1.obj models/model1.obj
-python3 tools/prepare_obj.py incoming/model2.obj models/model2.obj
-```
+The OBJ-to-C build tool triangulates faces, centers and scales each model to a common display size, and generates triangle vertex/normal arrays. Geometry is retained; no texture or material file is needed.
 
-The converter preserves OBJ geometry and face indices. It does not invent or simplify geometry.
+## Build
 
-## Build status
+The project uses the libdragon **preview** SDK because that branch includes OpenGL 1.1 for N64. Preview APIs can change, so the build image is tagged `preview`.
 
-The repository is being prepared for a libdragon **preview** build because the preview branch provides 3D options (OpenGL 1.1 and Tiny3D). Preview APIs can change, so the build configuration and renderer still need to be pinned and tested together. No ROM is claimed to exist until a successful build artifact is produced.
+The GitHub Actions workflow `.github/workflows/build-rom.yml` builds `n64-model-viewer.z64` and uploads it as an artifact named `n64-model-viewer-z64`. Check the repository's **Actions** tab for the result. A ROM is only considered ready after that workflow succeeds; no successful ROM build has yet been confirmed.
 
-The two source OBJ files have now been added under `incoming/`, and normalized copies are committed under `models/`. The conversion preserved the geometry counts (model 1: 372 vertices / 124 faces; model 2: 954 vertices / 318 faces), converted decimal commas to decimal points, and removed material-library directives. The validation workflow is configured to run on model changes and upload normalized OBJ files as an artifact. It is not yet a ROM build workflow.
+## FPS note
 
-## Emulator note
-
-The FPS counter in the program will measure the application's own frame loop. M64Plus FZ may also show a separate emulator performance/FPS overlay; those are different measurements.
+The on-screen counter measures the program's own frame loop. M64Plus FZ's optional performance overlay is a separate emulator-side measurement.
