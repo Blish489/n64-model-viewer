@@ -1,5 +1,6 @@
 #include <libdragon.h>
 #include <GL/gl.h>
+#include <GL/gl_integration.h>
 #include <math.h>
 #include <stdio.h>
 #include "models.h"
