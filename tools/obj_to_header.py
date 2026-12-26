@@ -57,7 +57,12 @@ def load_obj(path: Path):
     return out, len(positions), len(triangles)
 
 def emit(name, vertices):
-    rows=",\n".join("    {"+", ".join(f"{x:.7g}f" for x in row)+"}" for row in vertices)
+    def cfloat(x):
+        value=f"{x:.7g}"
+        if "." not in value and "e" not in value.lower():
+            value += ".0"
+        return value + "f"
+    rows=",\n".join("    {"+", ".join(cfloat(x) for x in row)+"}" for row in vertices)
     return f"static const MeshVertex {name}[] = {{\n{rows}\n}};\nstatic const unsigned int {name}_count = sizeof({name}) / sizeof({name}[0]);\n"
 
 def main():
