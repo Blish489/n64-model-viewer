@@ -1,0 +1,39 @@
+name: Validate model assets
+
+on:
+  push:
+    paths:
+      - "incoming/**"
+      - "models/**"
+      - "tools/prepare_obj.py"
+      - ".github/workflows/validate-models.yml"
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Check model files
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -f incoming/model1.obj ]]; then
+            python tools/prepare_obj.py incoming/model1.obj models/model1.obj
+          fi
+          if [[ -f incoming/model2.obj ]]; then
+            python tools/prepare_obj.py incoming/model2.obj models/model2.obj
+          fi
+          if [[ ! -f incoming/model1.obj || ! -f incoming/model2.obj ]]; then
+            echo "Model files are not uploaded yet; add incoming/model1.obj and incoming/model2.obj."
+          fi
+      - name: Upload normalized models
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: normalized-obj-models
+          path: models/
+          if-no-files-found: ignore
