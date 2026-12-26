@@ -1,0 +1,30 @@
+name: Build Nintendo 64 ROM
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/dragonminded/libdragon:preview
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Build .z64 ROM
+        run: |
+          set -eux
+          make clean
+          make
+          test -s n64-model-viewer.z64
+      - name: Upload ROM
+        uses: actions/upload-artifact@v4
+        with:
+          name: n64-model-viewer-z64
+          path: n64-model-viewer.z64
+          if-no-files-found: error
