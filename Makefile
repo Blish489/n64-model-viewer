@@ -17,8 +17,7 @@ $(BUILD_DIR)/models.h: models/model1.obj models/model2.obj tools/obj_to_header.p
 
 $(BUILD_DIR)/main.o: $(BUILD_DIR)/models.h
 
-$(ROM_NAME).elf: $(OBJS)
-$(ROM_NAME).z64: $(OBJS)
+$(BUILD_DIR)/$(ROM_NAME).elf: $(OBJS)
 $(ROM_NAME).z64: N64_ROM_TITLE = "N64 Model Viewer"
 
 clean:
