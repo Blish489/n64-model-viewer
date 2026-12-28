@@ -62,7 +62,6 @@ int main(void) {
     display_init(RESOLUTION_320x240, DEPTH_16_BPP, 3, GAMMA_NONE,
                  ANTIALIAS_RESAMPLE_FETCH_ALWAYS);
     rdpq_init();
-    surface_t zbuffer = surface_alloc(FMT_IA16, SCREEN_W, SCREEN_H);
     gl_init();
     joypad_init();
     rdpq_text_register_font(1, rdpq_font_load_builtin(FONT_BUILTIN_DEBUG_MONO));
@@ -80,7 +79,7 @@ int main(void) {
         if (pressed.start || pressed.l) display_mode = (display_mode + 1) % 3;
 
         surface_t *fb = display_get();
-        rdpq_attach(fb, &zbuffer);
+        rdpq_attach(fb, display_get_zbuf());
         gl_context_begin();
         if (!gl_setup) {
             glEnable(GL_DEPTH_TEST);
