@@ -2,7 +2,7 @@ name: Build Nintendo 64 ROM
 
 on:
   push:
-    branches: [main, diagnostic/minimal-boot]
+    branches: [main, diagnostic/minimal-boot, diagnostic/empty-loop]
   workflow_dispatch:
 
 permissions:
