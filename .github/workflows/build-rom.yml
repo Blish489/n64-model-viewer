@@ -2,7 +2,7 @@ name: Build Nintendo 64 ROM
 
 on:
   push:
-    branches: [main, diagnostic/minimal-boot, diagnostic/empty-loop]
+    branches: [main, diagnostic/minimal-boot, diagnostic/empty-loop, diagnostic/stable-sdk]
   workflow_dispatch:
 
 permissions:
@@ -15,17 +15,17 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Get libdragon preview SDK source
+      - name: Get libdragon stable SDK source
         run: |
           set -eux
-          git clone --depth=1 --branch preview https://github.com/DragonMinded/libdragon.git "$RUNNER_TEMP/libdragon"
+          git clone --depth=1 --branch trunk https://github.com/DragonMinded/libdragon.git "$RUNNER_TEMP/libdragon"
 
       - name: Build libdragon toolchain container
         run: |
           set -eux
           docker build -t n64-libdragon-sdk "$RUNNER_TEMP/libdragon"
 
-      - name: Build preview SDK and ROM
+      - name: Build stable SDK and ROM
         run: |
           set -eux
           docker run --rm \
